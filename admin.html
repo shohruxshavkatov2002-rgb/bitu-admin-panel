@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BITU Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-bg" aria-hidden="true"></div>
+  <main class="admin-app">
+    <section class="login-view" id="loginView">
+      <div class="login-card">
+        <div class="brand-row">
+          <span class="brand-mark">B</span>
+          <div><strong>BITU Admin</strong><small>Arizalar boshqaruv paneli</small></div>
+        </div>
+        <h1>Admin panelga kirish</h1>
+        <p>Arizalarni ko‘rish, qidirish, filterlash va CSV formatda yuklab olish uchun parolni kiriting.</p>
+        <form id="loginForm" class="login-form">
+          <label><span>Admin parol</span><input type="password" name="password" placeholder="Parolni kiriting" autocomplete="current-password" required /></label>
+          <button type="submit">Kirish</button>
+          <div class="alert" id="loginAlert" role="status"></div>
+        </form>
+        <a class="back-link" href="index.html">← Saytga qaytish</a>
+      </div>
+    </section>
+    <section class="dashboard-view" id="dashboardView" hidden>
+      <aside class="sidebar">
+        <a class="side-brand" href="index.html"><span class="brand-mark">B</span><span><b>BITU</b><small>Admin panel</small></span></a>
+        <nav>
+          <button class="side-link is-active" data-view="leads">Arizalar</button>
+          <button class="side-link" data-view="stats">Statistika</button>
+          <button class="side-link" data-view="settings">Sozlamalar</button>
+        </nav>
+        <button class="logout-btn" id="logoutBtn">Chiqish</button>
+      </aside>
+      <div class="content">
+        <header class="admin-header">
+          <div><span class="eyebrow">Dashboard</span><h2>Arizalar monitoringi</h2><p>Saytdan yuborilgan barcha arizalar shu yerda saqlanadi.</p></div>
+          <div class="header-actions"><button id="refreshBtn">Yangilash</button><button id="exportBtn" class="primary">CSV yuklab olish</button></div>
+        </header>
+        <section class="stats-grid" id="statsGrid">
+          <article class="stat-card"><span>Jami arizalar</span><strong id="totalLeads">0</strong></article>
+          <article class="stat-card"><span>Bugungi arizalar</span><strong id="todayLeads">0</strong></article>
+          <article class="stat-card"><span>Eng ko‘p yo‘nalish</span><strong id="topProgram">—</strong></article>
+          <article class="stat-card"><span>Oxirgi ariza</span><strong id="lastLead">—</strong></article>
+        </section>
+        <section class="panel">
+          <div class="panel-top">
+            <div><h3>Arizalar ro‘yxati</h3><p>Ism, telefon yoki yo‘nalish bo‘yicha qidirishingiz mumkin.</p></div>
+            <div class="filters"><input type="search" id="searchInput" placeholder="Qidirish..." /><select id="programFilter"><option value="">Barcha yo‘nalishlar</option></select></div>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Vaqt</th><th>Ism</th><th>Telefon</th><th>Bosqich</th><th>Yo‘nalish</th><th>Izoh</th></tr></thead><tbody id="leadsBody"><tr><td colspan="6" class="empty">Ma’lumot yuklanmoqda...</td></tr></tbody></table>
+          </div>
+        </section>
+        <section class="panel settings-panel" id="settingsPanel">
+          <h3>Ulanish sozlamalari</h3>
+          <div class="settings-list">
+            <div><b>ADMIN_PASSWORD</b><span>Admin panelga kirish paroli</span></div>
+            <div><b>TELEGRAM_BOT_TOKEN</b><span>BotFather bergan token</span></div>
+            <div><b>TELEGRAM_CHAT_ID</b><span>@kanal_username yoki -100... ID</span></div>
+          </div>
+          <p class="hint">Bu qiymatlar Netlify → Environment variables bo‘limida kiritiladi. Kod ichida parol yoki token saqlanmaydi.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

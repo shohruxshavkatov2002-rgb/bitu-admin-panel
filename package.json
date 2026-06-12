@@ -1,0 +1,11 @@
+{
+  "name": "bitu-admin-panel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo \"Static BITU site\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}
